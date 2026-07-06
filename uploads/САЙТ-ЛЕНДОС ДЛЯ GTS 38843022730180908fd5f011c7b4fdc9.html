@@ -1,0 +1,772 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>САЙТ-ЛЕНДОС ДЛЯ GTS</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="38843022-7301-8090-8fd5-f011c7b4fdc9" class="page sans"><header><h1 class="page-title" dir="auto">САЙТ-ЛЕНДОС ДЛЯ GTS</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="38843022-7301-80d3-98b3-ee891373a79f" style="display:inline-block" dir="auto">GTS</h1><h2 id="38843022-7301-803b-862e-c668c54af21e" style="display:inline-block" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">СТРУКТУРА</mark></h2><h2 id="38a43022-7301-8022-9346-ce4870c91edf" style="display:inline-block" dir="auto">NAV-BAR (ANCHOR POINTS)</h2><p id="38a43022-7301-80c3-bd8d-f5efe67c4ef1" class="" dir="auto">About - The thesis - Platform - Portfolio </p><p id="38a43022-7301-805c-a0e2-e58e2b132739" class="" dir="auto">CTA (Request a briefing)</p><h1 id="38843022-7301-80c1-b253-dd9592abd600" style="display:inline-block" dir="auto">OPENER</h1><p id="38a43022-7301-806e-9c18-c21291b96c11" class="" dir="auto"><em><mark class="highlight-blue" data-notion-highlight="blue">На фон нужна какая-то анимация зацикленая или какая-то крутая инфографика тоже с анимашкой чтобы было секси.</mark></em></p><p id="38a43022-7301-80a1-821c-da86f3815dc4" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">Micro-thesis <br/></mark>Swiss Strategic Project Development &amp; Investment Platform</p><p id="38a43022-7301-806a-b71c-f5969d437baa" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">Main thesis</mark></p><p id="38a43022-7301-804d-aa61-cbdba247a05b" class="" dir="auto">From defense-grade engineering to civilian infrastructure</p><p id="38a43022-7301-8087-9d9f-e30a6f95789a" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">Info-text</mark></p><p id="38a43022-7301-8096-8d08-e5ac788e7ff7" class="" dir="auto">GTS International AG brings together technology, capital, engineering and compliance to make sovereign-compute projects financeable — anchored by 25+ years of U.S. defense-systems heritage.</p><p id="38a43022-7301-80cf-b36c-d7e852d6b863" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">CTA</mark></p><p id="38a43022-7301-8035-8f87-d38cfca362bc" class="" dir="auto">Request a briefing</p><p id="38a43022-7301-80b7-bbdf-d2661fcfc9cd" class="" dir="auto">
+</p><h1 id="38a43022-7301-809a-a1e0-db479f55e07c" style="display:inline-block" dir="auto">01 - ABOUT</h1><p id="38a43022-7301-8030-89ea-db909c55f046" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">Main thesis</mark></p><p id="38a43022-7301-80dc-bc06-d16fa0787673" class="" dir="auto">A Swiss platform for structuring sovereign infrastructure</p><p id="38a43022-7301-8070-b0f0-f4d8120e4819" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">Info-text</mark></p><p id="38a43022-7301-805a-80ed-ec2843eb1b0e" class="" dir="auto">GTS International AG is a Swiss-incorporated strategic project development and investment platform, built to bring sovereign AI infrastructure, advanced compute and defense-to-civilian technologies from the U.S.-based <strong>Global Technical Systems </strong>and Permion ecosystem into European and international markets. It operates as a Swiss-governed structuring, investment and partnership vehicle under a defined commercial framework with Global Technical Systems — and within applicable U.S. and Swiss export-control frameworks.</p><p id="38a43022-7301-80f9-9743-f9a9c35b19d4" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">Additional information</mark></p><p id="38a43022-7301-80eb-bbc2-e0890395562e" class="" dir="auto">Legal form — Aktiengesellschaft (AG)</p><p id="38a43022-7301-80ed-942a-f1e9bc8e89ce" class="" dir="auto">Jurisdiction — Lucerne, Switzerland</p><p id="38a43022-7301-8066-95f0-c4b833e6088b" class="" dir="auto">Registration — CHE-166.208.046</p><p id="38a43022-7301-807d-ade5-ddf106585c39" class="" dir="auto">Registered office — Werftestrasse 4, 6005 Lucerne</p><h1 id="38a43022-7301-80c7-a2ac-cf53b9291142" style="display:inline-block" dir="auto">02 - THE THESIS</h1><p id="38a43022-7301-8011-8df2-d0a962a60cca" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">Main thesis</mark></p><p id="38a43022-7301-80ca-9c06-c857ac70289b" class="" dir="auto">AI infrastructure is becoming a layer of national resilience</p><p id="38a43022-7301-80f5-8475-d3d6f322eca4" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">Info-text</mark></p><p id="38a43022-7301-80d3-8ea7-e14cf5ad071d" class="" dir="auto">Governments, strategic enterprises and critical industries increasingly need compute that is sovereign and jurisdictionally trusted, cyber-secure and energy-resilient — and less tied to a single hyperscale model. GTS International AG brings technology, capital, engineering and compliance together into structured, financeable infrastructure.</p><p id="38a43022-7301-808b-a9be-f699e86f11f2" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">Micro-thesis</mark></p><p id="38a43022-7301-8044-8cfd-e80a13188df9" class="" dir="auto">Sovereign &amp; jurisdictionally trusted</p><p id="38a43022-7301-803f-878d-d3e6df0cd10d" class="" dir="auto">Secure &amp; cyber-resilient</p><p id="38a43022-7301-800c-900d-ee3fb882a5b8" class="" dir="auto">Energy-resilient, scalable &amp; investable</p><p id="38a43022-7301-8037-9da8-ffa3df8fcd53" class="" dir="auto">Built for high-density AI &amp; HPC</p><p id="38a43022-7301-8012-a06f-f548a9c72102" class="" dir="auto">Backed by credible engineering, legal &amp; financial ecosystems</p><p id="38a43022-7301-80eb-955f-ff0230892db5" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">Points</mark></p><h4 id="38a43022-7301-8004-8f0e-f55348715eef" style="display:inline-block" dir="auto">Energy</h4><p id="38a43022-7301-8006-84cf-c6998290dd5f" class="" dir="auto">Power treated as a strategic constraint, designed in from the outset — not handled as an afterthought cost.</p><h4 id="38a43022-7301-8085-aa13-f614bb22ce80" style="display:inline-block" dir="auto">Compute supply</h4><p id="38a43022-7301-80c8-997b-d0027e0a9963" class="" dir="auto">Diversifying high-density compute beyond dependence on a single dominant accelerator vendor.</p><h4 id="38a43022-7301-8028-a0b2-cd6609bc13fe" style="display:inline-block" dir="auto">Thermal density</h4><p id="38a43022-7301-8050-b54b-e5702ebf4924" class="" dir="auto">Managing heat where compute density is highest, through advanced cooling architecture.</p><h4 id="38a43022-7301-80e9-b866-c10b5969051a" style="display:inline-block" dir="auto">Trusted capacity</h4><p id="38a43022-7301-80f7-9dda-e52e90dcd953" class="" dir="auto">Building sovereign capacity outside the incumbent hyperscale footprint.</p><p id="38a43022-7301-80d9-a944-d4d836cc2087" class="" dir="auto">
+</p><h1 id="38a43022-7301-80b3-b190-d254f4b57db3" style="display:inline-block" dir="auto">03 - PLATFORM</h1><p id="38a43022-7301-80f6-981a-d5f8e1b35ef9" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">Main thesis</mark></p><p id="38a43022-7301-809d-ada8-d406fdf8766a" class="" dir="auto">Four platform areas, one structuring discipline</p><p id="38a43022-7301-803e-9e3f-f7b9fed80cff" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">Info-text</mark></p><p id="38a43022-7301-80e7-b389-e4ec5803d237" class="" dir="auto">From technology to investable infrastructure — each area is structured into a commercially defined, partner-ready format rather than left as a concept.</p><p id="38a43022-7301-80a9-8089-f84cf40e53f0" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">Points</mark></p><h4 id="38a43022-7301-802c-8988-c4dcc6ad79ef" style="display:inline-block" dir="auto">Sovereign AI Data Centers</h4><p id="38a43022-7301-8045-8828-dca5f6213a86" class="" dir="auto">High-density, energy-resilient and secure facilities, structured in selected jurisdictions with phased capacity development.</p><h4 id="38a43022-7301-807e-a078-d52ff2c38ac5" style="display:inline-block" dir="auto">Advanced Compute</h4><p id="38a43022-7301-805c-be45-d5045815edb8" class="" dir="auto">Deployment strategies that improve the economics and scalability of AI infrastructure and reduce dependency on constrained GPU supply over time.</p><h4 id="38a43022-7301-808b-8c35-c89fd00d151a" style="display:inline-block" dir="auto">Sovereign Edge AI</h4><p id="38a43022-7301-8023-9ead-f4789e0ff9a0" class="" dir="auto">Modular, self-contained compute for environments where hyperscale cloud is constrained by latency, confidentiality or connectivity.</p><h4 id="38a43022-7301-80be-b6b8-f699e0c91a6f" style="display:inline-block" dir="auto">Energy-Resilient Architecture</h4><p id="38a43022-7301-8070-b15b-f57560a289da" class="" dir="auto">Power, cooling, density, cybersecurity and resilience designed into every project from the first line.</p><p id="38a43022-7301-80d9-a3f2-cc226bc31132" class="" dir="auto">
+</p><h1 id="38a43022-7301-8067-bcd8-d4899f58aa23" style="display:inline-block" dir="auto">04 - PORTFOLIO</h1><p id="38a43022-7301-80be-a5ec-cb89cd871018" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">Main thesis</mark></p><p id="38a43022-7301-801a-b826-ef7cd292592c" class="" dir="auto">Our portfolio</p><p id="38a43022-7301-8010-9604-ed6b9ea75867" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">Info-text</mark></p><p id="38a43022-7301-802b-a170-d43971c7b579" class="" dir="auto">A pipeline spanning compute, energy and aerospace. The data-center programme is the anchor; the GPU-alternative, edge-AI and compute platforms are developed by GTS in the United States. Energy and launch tracks are delivered with strategic partners.</p><p id="38a43022-7301-80c2-bce3-c12ba4bd8aaf" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">Main point</mark></p><p id="38a43022-7301-8029-b477-cbbba0c06cac" class="" dir="auto"><em>Developed by GTS · USA</em></p><h4 id="38a43022-7301-8000-9cdf-ca75ffb2d0a7" style="display:inline-block" dir="auto">GTS AI Datacenter</h4><p id="38a43022-7301-80e7-afbc-d63f80ba3b2c" class="" dir="auto">A hyperscale data-center platform for conventional and AI high-performance workloads, with scalable capacity pathways and energy-resilient, immersion- ready cooling. The first project under structuring sits in the Switzerland– Liechtenstein corridor, supported by an independent pre-feasibility study.</p><p id="38a43022-7301-803d-910d-f26b1178c79f" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">Points</mark></p><p id="38a43022-7301-80a5-ad1e-e29330cf1b6e" class="" dir="auto"><em>Developed by GTS · USA</em></p><h4 id="38a43022-7301-80d1-b7d1-f4c1dfffdb26" style="display:inline-block" dir="auto">ASIC AI Compute Platform</h4><p id="38a43022-7301-804b-84c8-c469a2dea021" class="" dir="auto">A dual-accelerator ASIC architecture developed as an energy- efficient alternative to GPU-based AI infrastructure, currently at pre-silicon, validation-first stage.</p><p id="38a43022-7301-80c7-af5e-d326a9a68ada" class="" dir="auto"><em>Developed by GTS · USA</em></p><h4 id="38a43022-7301-8042-9825-f1a4bf37ef85" style="display:inline-block" dir="auto">AI in a Box</h4><p id="38a43022-7301-80d9-987e-d7d5acabf52e" class="" dir="auto">A self-contained, edge-deployable AI appliance for on-premise, tactical and sovereign workloads where hyperscale cloud is constrained, built on a neurosymbolic AI software stack.</p><p id="38a43022-7301-8061-a971-f218c10cca68" class="" dir="auto">Space Power Industries · <strong>GTSi strategic engagement</strong></p><h4 id="38a43022-7301-80d7-9c7e-ffab3b4564ee" style="display:inline-block" dir="auto">SPI 1 GW Mg-H₂ Power Plant</h4><p id="38a43022-7301-80cd-a29a-c655409df2e0" class="" dir="auto">A magnesium-hydrogen closed-loop architecture for dispatchable, low-carbon baseload power, developed by Space Power Industries. Relevant to GTSi&#x27;s energy-resilient infrastructure positioning.</p><p id="38a43022-7301-80bf-9b5d-f7f3b2b8c0eb" class="" dir="auto">Strategic partner</p><h4 id="38a43022-7301-802f-a79e-cb081a94b795" style="display:inline-block" dir="auto">Orbit Boy</h4><p id="38a43022-7301-80d7-9cf9-defb7f87f05b" class="" dir="auto">An on-demand, 24-hour-notice air-launch service for small satellites from European airfields, centred on an Italian aerospace ecosystem. Part of GTSi&#x27;s strategic partnership network.</p><p id="38a43022-7301-80c8-ba9c-f1fe124c358e" class="" dir="auto">
+</p><h1 id="38a43022-7301-80be-a244-d0cae311149e" style="display:inline-block" dir="auto">05 - ENGAGE</h1><p id="38a43022-7301-805d-8921-d0c4705dc62f" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">Main thesis</mark></p><p id="38a43022-7301-80a6-a8f8-c7899e354f7c" class="" dir="auto">Who we partner with</p><p id="38a43022-7301-80a1-a17c-ecd3e7ed6ade" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">Info-text</mark></p><p id="38a43022-7301-801c-ab57-de55d3b25615" class="" dir="auto">GTS International AG engages a small number of partners across four priority tracks. Initial discussions are held under NDA.</p><p id="38a43022-7301-8063-977a-dd42931bbae9" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">Points</mark></p><h4 id="38a43022-7301-80c8-8eb8-df318f169d28" style="display:inline-block" dir="auto">Anchor strategic partners</h4><p id="38a43022-7301-80db-ac30-df00dc01a262" class="" dir="auto">For the first sovereign AI data-center project in the Switzerland–Liechtenstein corridor, and a second project under structuring in a priority jurisdiction.</p><h4 id="38a43022-7301-8016-ab8e-d4d4fc9e2db3" style="display:inline-block" dir="auto">Powered-site &amp; energy partners</h4><p id="38a43022-7301-80ff-894d-f2e9683d6fdf" class="" dir="auto">Grid-connected capacity in priority jurisdictions, with hyperscale-grade power, cooling and resilience capability.</p><h4 id="38a43022-7301-8096-898c-d49eb0aaba33" style="display:inline-block" dir="auto">Technology &amp; engineering partners</h4><p id="38a43022-7301-8016-ae10-d9302ce59149" class="" dir="auto">Validated high-density compute, advanced cooling, secure communications or energy systems suited to sovereign AI workloads.</p><h4 id="38a43022-7301-80d9-b4bf-de4fb5ba9733" style="display:inline-block" dir="auto">Public-private &amp; jurisdictional partners</h4><p id="38a43022-7301-8065-8e8f-c3132ac2d851" class="" dir="auto">Regulatory, permitting band institutional access across priority corridors in Europe and beyond.</p><p id="38a43022-7301-800c-aeaa-c31c3ce257af" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">CTA</mark></p><p id="38a43022-7301-8041-99cd-fb04a2fa2b77" class="" dir="auto">Request a briefing</p><p id="38a43022-7301-80f5-bffe-d9475178d7f2" class="" dir="auto">Initial discussions held under NDA <mark class="highlight-blue" data-notion-highlight="blue">(где его можно глянуть) </mark></p><p id="38a43022-7301-80b7-9c7f-f6934ae78691" class="" dir="auto">office@gts.international <mark class="highlight-blue" data-notion-highlight="blue">(кнопка что делает)</mark></p><h2 id="38a43022-7301-8023-8963-c6c247a97248" style="display:inline-block" dir="auto">FOOTER</h2><p id="38a43022-7301-80df-8f49-fde236be16cd" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">Address</mark></p><p id="38a43022-7301-8088-bb8d-f3930ef7eae7" class="" dir="auto">Werftestrasse 4, 6005 Lucerne, Switzerland</p><p id="38a43022-7301-80c7-888c-d10735ad4167" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">Email</mark></p><p id="38a43022-7301-8071-b57e-f6dc1d6ffd71" class="" dir="auto">office@gts.international</p><p id="38a43022-7301-8076-abfa-d6c3040a8ac1" class="" dir="auto"><mark class="highlight-gray" data-notion-highlight="gray">Phone</mark></p><p id="38a43022-7301-8030-8d71-c9f0da8c8e4d" class="" dir="auto">+41 41 248 08 20</p><p id="38a43022-7301-801b-be3a-f15553a40f85" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

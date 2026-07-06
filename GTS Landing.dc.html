@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="stylesheet" href="_ds/gts-international-design-system-2b7d5c7c-e557-4211-84ae-a5411f99bb09/styles.css">
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#0a0509;color:#fff;font-family:Verdana,Geneva,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  @keyframes gtsFlow{to{stroke-dashoffset:-620}}
+  @keyframes gtsPulse{to{stroke-dashoffset:-5000}}
+  @keyframes gtsHaze{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(1)}50%{opacity:.82;transform:translate(-50%,-50%) scale(1.08)}}
+  @keyframes gtsRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes gtsScrollDot{0%{transform:translateY(0);opacity:0}30%{opacity:1}100%{transform:translateY(20px);opacity:0}}
+  [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
+  [data-reveal].gts-in{opacity:1;transform:none}
+  .gts-fill{position:relative;overflow:hidden;isolation:isolate;transition:border-color .3s ease,transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease,opacity .7s cubic-bezier(.2,.7,.2,1)}
+  .gts-fill::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,96,34,.34) 0%,rgba(120,40,180,.24) 52%,rgba(86,20,184,.38) 100%);opacity:0;transform:scale(1.06);transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1);z-index:-1;pointer-events:none}
+  .gts-fill::after{content:"";position:absolute;top:-40%;left:-45%;width:55%;height:180%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.10),rgba(255,255,255,0));transform:translateX(0) skewX(-14deg);opacity:0;transition:opacity .5s ease,transform .8s cubic-bezier(.2,.7,.2,1);z-index:-1;pointer-events:none}
+  .gts-fill:hover{border-color:rgba(255,96,34,.5)!important;transform:translateY(-6px)!important;box-shadow:0 20px 52px rgba(120,40,180,.30)}
+  .gts-fill:hover::before{opacity:1;transform:scale(1)}
+  .gts-fill:hover::after{opacity:1;transform:translateX(320%) skewX(-14deg)}
+  .gts-stagger{opacity:1!important;transform:none!important}
+  .gts-stagger>*{opacity:0;transform:translateY(24px)}
+  .gts-stagger.gts-in>*{opacity:1;transform:none}
+  .gts-stagger.gts-in>*:nth-child(1){transition-delay:.04s}
+  .gts-stagger.gts-in>*:nth-child(2){transition-delay:.12s}
+  .gts-stagger.gts-in>*:nth-child(3){transition-delay:.20s}
+  .gts-stagger.gts-in>*:nth-child(4){transition-delay:.28s}
+  .gts-stagger.gts-in>*:nth-child(5){transition-delay:.36s}
+  @media (prefers-reduced-motion:reduce){[data-reveal],.gts-stagger>*{opacity:1!important;transform:none!important;transition:none!important}}
+</style>
+</helmet>
+
+<div ref="{{ pageRef }}" style="position:relative;background:#0a0509">
+  <div style="position:absolute;top:0;bottom:0;left:3.2%;width:78px;z-index:6;pointer-events:none;opacity:.5">{{ sideStrands }}</div>
+
+  <!-- ============ NAV ============ -->
+  <header id="top" style="position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(10,5,9,.85),rgba(10,5,9,.42));border-bottom:1px solid rgba(255,255,255,.08)">
+    <nav style="display:flex;align-items:center;justify-content:space-between;max-width:1300px;margin:0 auto;padding:18px 40px">
+      <a href="#top" style="display:flex;align-items:center"><img src="assets/gts-wordmark.svg" alt="GTS International" style="height:30px;width:auto"/></a>
+      <div style="display:flex;gap:38px">
+        <a href="#sec-about" style="color:#B4B4B4;text-decoration:none;font-size:14px;padding:8px 14px;border-radius:8px;transition:color .25s,background .25s,box-shadow .25s" style-hover="color:#fff;background:linear-gradient(90deg,rgba(255,96,34,.22),rgba(86,20,184,.28));box-shadow:0 0 18px rgba(120,40,180,.25)">About</a>
+        <a href="#sec-thesis" style="color:#B4B4B4;text-decoration:none;font-size:14px;padding:8px 14px;border-radius:8px;transition:color .25s,background .25s,box-shadow .25s" style-hover="color:#fff;background:linear-gradient(90deg,rgba(255,96,34,.22),rgba(86,20,184,.28));box-shadow:0 0 18px rgba(120,40,180,.25)">The Thesis</a>
+        <a href="#sec-platform" style="color:#B4B4B4;text-decoration:none;font-size:14px;padding:8px 14px;border-radius:8px;transition:color .25s,background .25s,box-shadow .25s" style-hover="color:#fff;background:linear-gradient(90deg,rgba(255,96,34,.22),rgba(86,20,184,.28));box-shadow:0 0 18px rgba(120,40,180,.25)">Platform</a>
+        <a href="#sec-portfolio" style="color:#B4B4B4;text-decoration:none;font-size:14px;padding:8px 14px;border-radius:8px;transition:color .25s,background .25s,box-shadow .25s" style-hover="color:#fff;background:linear-gradient(90deg,rgba(255,96,34,.22),rgba(86,20,184,.28));box-shadow:0 0 18px rgba(120,40,180,.25)">Portfolio</a>
+      </div>
+      <a href="#sec-engage" style="font-size:13px;font-weight:700;color:#fff;background:linear-gradient(90deg,#FF6022,#5614B8);border-radius:6px;padding:12px 22px;text-decoration:none;box-shadow:0 0 22px rgba(255,96,34,.26);transition:box-shadow .2s,transform .2s" style-hover="box-shadow:0 0 40px rgba(120,40,180,.5);transform:translateY(-2px)">Request a briefing</a>
+    </nav>
+  </header>
+
+  <div style="position:relative;z-index:1">
+
+  <!-- ============ OPENER — full-frame fiber composition ============ -->
+  <section data-screen-label="Opener" style="position:relative;min-height:900px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 40px 130px;overflow:hidden">
+    <div style="position:absolute;inset:0;z-index:0">{{ heroFibers }}</div>
+    <div style="position:absolute;left:50%;top:46%;width:1000px;height:1000px;background:radial-gradient(46% 46% at 50% 50%,rgba(255,96,34,.28) 0%,rgba(86,20,184,.13) 46%,rgba(10,5,9,0) 74%);transform:translate(-50%,-50%);animation:gtsHaze 8s ease-in-out infinite;pointer-events:none;z-index:1"></div>
+    <div data-reveal style="position:relative;z-index:2;max-width:1000px">
+      <span style="display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#B4B4B4;border:1px solid rgba(255,255,255,.28);border-radius:100px;padding:8px 16px;background:rgba(10,5,9,.5)"><span style="width:6px;height:6px;border-radius:50%;background:#FF6022;box-shadow:0 0 8px rgba(255,96,34,.9)"></span>Swiss Strategic Project Development &amp; Investment Platform</span>
+      <h1 style="font-family:'Gilroy','Montserrat',sans-serif;font-weight:800;font-size:82px;line-height:1.0;letter-spacing:-0.03em;color:#fff;margin:28px 0 0;text-wrap:balance">From defense-grade engineering<br>to <span style="background:linear-gradient(90deg,#FF6022 0%,#5614B8 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">civilian infrastructure</span>.</h1>
+      <p style="font-size:20px;line-height:1.6;color:#cfc7c1;max-width:720px;margin:30px auto 0">GTS International AG brings together technology, capital, engineering and compliance to make sovereign-compute projects financeable — anchored by 25+ years of U.S. defense-systems heritage.</p>
+      <div style="display:flex;gap:14px;justify-content:center;margin-top:40px">
+        <a href="#sec-engage" style="font-size:14px;font-weight:700;color:#fff;background:linear-gradient(90deg,#FF6022,#5614B8);border-radius:6px;padding:16px 32px;text-decoration:none;box-shadow:0 0 26px rgba(255,96,34,.3);transition:box-shadow .2s,transform .2s" style-hover="box-shadow:0 0 46px rgba(120,40,180,.55);transform:translateY(-2px)">Request a briefing</a>
+        <a href="#sec-platform" style="font-size:14px;font-weight:700;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:15px 32px;text-decoration:none;transition:border-color .2s" style-hover="border-color:#fff">Explore the platform</a>
+      </div>
+    </div>
+    <div style="position:absolute;bottom:44px;left:50%;transform:translateX(-50%);z-index:2;width:22px;height:36px;border:1px solid rgba(255,255,255,.28);border-radius:12px;display:flex;justify-content:center;padding-top:7px">
+      <span style="width:3px;height:7px;border-radius:2px;background:#FF6022;animation:gtsScrollDot 1.8s ease-in-out infinite"></span>
+    </div>
+  </section>
+
+  <!-- ============ VIDEO BAND — full-frame media background ============ -->
+  <section data-screen-label="Video band" style="position:relative;height:560px;overflow:hidden;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)">
+    <video ref="{{ videoRef }}" muted autoplay loop playsinline preload="auto" poster="uploads/Abstract_1.jpeg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+      <source src="uploads/Kling_animated.mp4" type="video/mp4"/>
+    </video>
+    <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,5,9,.92) 0%,rgba(10,5,9,.55) 42%,rgba(10,5,9,.15) 72%,rgba(10,5,9,.35) 100%)"></div>
+    <div style="position:relative;z-index:2;max-width:1300px;margin:0 auto;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 40px" data-reveal>
+      <div style="display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#e8e2dc"><span style="width:7px;height:7px;border-radius:50%;background:#FF6022;box-shadow:0 0 8px rgba(255,96,34,.9)"></span>Sovereign compute · in motion</div>
+      <h2 style="font-family:'Gilroy','Montserrat',sans-serif;font-weight:700;font-size:52px;line-height:1.05;letter-spacing:-0.025em;margin:20px 0 0;max-width:680px">Structured infrastructure,<br>built to be financeable.</h2>
+    </div>
+  </section>
+
+  <!-- ============ 01 ABOUT ============ -->
+  <section id="sec-about" data-screen-label="01 About" style="position:relative;overflow:hidden;border-top:1px solid rgba(255,255,255,.08)">
+    <div style="position:absolute;inset:0;background:url('uploads/Abstract_2.jpeg') center right/cover no-repeat"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,5,9,.97) 0%,rgba(10,5,9,.9) 42%,rgba(10,5,9,.5) 74%,rgba(10,5,9,.28) 100%),linear-gradient(180deg,rgba(10,5,9,.7),rgba(10,5,9,0) 22%,rgba(10,5,9,0) 80%,rgba(10,5,9,.75))"></div>
+    <div style="position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:150px 48px 130px">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:48px" data-reveal>
+      <span style="font-family:'Gilroy',sans-serif;font-weight:800;font-size:15px;background:linear-gradient(90deg,#FF6022,#5614B8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">01</span>
+      <span style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#7C7C7C">About</span>
+      <span style="flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(255,255,255,0))"></span>
+    </div>
+    <div style="max-width:640px" data-reveal>
+        <h2 style="font-family:'Gilroy','Montserrat',sans-serif;font-weight:700;font-size:44px;line-height:1.1;letter-spacing:-0.02em;margin:0;max-width:560px">A Swiss platform for structuring sovereign infrastructure</h2>
+        <p style="font-size:17px;line-height:1.7;color:#B4B4B4;margin:28px 0 0;max-width:600px">GTS International AG is a Swiss-incorporated strategic project development and investment platform, built to bring sovereign AI infrastructure, advanced compute and defense-to-civilian technologies from the U.S.-based Global Technical Systems and Permion ecosystem into European and international markets. It operates as a Swiss-governed structuring, investment and partnership vehicle under a defined commercial framework with Global Technical Systems — and within applicable U.S. and Swiss export-control frameworks.</p>
+        <div style="margin-top:44px;border-top:1px solid rgba(255,255,255,.1)">
+          <div style="display:flex;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.07)"><span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7C7C7C">Legal form</span><span style="font-size:15px;color:#e8e2dc;font-weight:700">Aktiengesellschaft (AG)</span></div>
+          <div style="display:flex;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.07)"><span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7C7C7C">Jurisdiction</span><span style="font-size:15px;color:#e8e2dc;font-weight:700">Lucerne, Switzerland</span></div>
+          <div style="display:flex;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.07)"><span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7C7C7C">Registration</span><span style="font-size:15px;color:#e8e2dc;font-weight:700">CHE-166.208.046</span></div>
+          <div style="display:flex;justify-content:space-between;gap:24px;padding:18px 0"><span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7C7C7C">Registered office</span><span style="font-size:15px;color:#e8e2dc;font-weight:700">Werftestrasse 4, 6005 Lucerne</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 THE THESIS ============ -->
+  <section id="sec-thesis" data-screen-label="02 The Thesis" style="max-width:1200px;margin:0 auto;padding:150px 48px 40px">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:48px" data-reveal>
+      <span style="font-family:'Gilroy',sans-serif;font-weight:800;font-size:15px;background:linear-gradient(90deg,#FF6022,#5614B8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">02</span>
+      <span style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#7C7C7C">The Thesis</span>
+      <span style="flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(255,255,255,0))"></span>
+    </div>
+    <div data-reveal style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start">
+      <h2 style="font-family:'Gilroy','Montserrat',sans-serif;font-weight:700;font-size:48px;line-height:1.07;letter-spacing:-0.025em;margin:0">AI infrastructure is becoming a layer of national resilience</h2>
+      <div>
+        <p style="font-size:17px;line-height:1.7;color:#B4B4B4;margin:0">Governments, strategic enterprises and critical industries increasingly need compute that is sovereign and jurisdictionally trusted, cyber-secure and energy-resilient — and less tied to a single hyperscale model. GTS International AG brings technology, capital, engineering and compliance together into structured, financeable infrastructure.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:26px">
+          <span style="font-size:13px;color:#e8e2dc;border:1px solid rgba(255,255,255,.2);border-radius:100px;padding:8px 15px">Sovereign &amp; jurisdictionally trusted</span>
+          <span style="font-size:13px;color:#e8e2dc;border:1px solid rgba(255,255,255,.2);border-radius:100px;padding:8px 15px">Secure &amp; cyber-resilient</span>
+          <span style="font-size:13px;color:#e8e2dc;border:1px solid rgba(255,255,255,.2);border-radius:100px;padding:8px 15px">Energy-resilient, scalable &amp; investable</span>
+          <span style="font-size:13px;color:#e8e2dc;border:1px solid rgba(255,255,255,.2);border-radius:100px;padding:8px 15px">Built for high-density AI &amp; HPC</span>
+          <span style="font-size:13px;color:#e8e2dc;border:1px solid rgba(255,255,255,.2);border-radius:100px;padding:8px 15px">Backed by credible engineering, legal &amp; financial ecosystems</span>
+        </div>
+      </div>
+    </div>
+    <div class="gts-stagger" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:64px" data-reveal>
+      <div class="gts-fill" style="border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:28px 24px;background:linear-gradient(160deg,rgba(21,11,36,.55),rgba(16,9,22,.3))">
+        <img src="assets/icons/bolt.png" alt="" style="width:34px;height:34px;margin-bottom:18px"/>
+        <h3 style="font-family:'Gilroy',sans-serif;font-weight:700;font-size:19px;margin:0 0 10px">Energy</h3>
+        <p style="font-size:14px;line-height:1.55;color:#B4B4B4;margin:0">Power treated as a strategic constraint, designed in from the outset — not handled as an afterthought cost.</p>
+      </div>
+      <div class="gts-fill" style="border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:28px 24px;background:linear-gradient(160deg,rgba(21,11,36,.55),rgba(16,9,22,.3))">
+        <img src="assets/icons/chip.png" alt="" style="width:34px;height:34px;margin-bottom:18px"/>
+        <h3 style="font-family:'Gilroy',sans-serif;font-weight:700;font-size:19px;margin:0 0 10px">Compute supply</h3>
+        <p style="font-size:14px;line-height:1.55;color:#B4B4B4;margin:0">Diversifying high-density compute beyond dependence on a single dominant accelerator vendor.</p>
+      </div>
+      <div class="gts-fill" style="border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:28px 24px;background:linear-gradient(160deg,rgba(21,11,36,.55),rgba(16,9,22,.3))">
+        <img src="assets/icons/molecule.png" alt="" style="width:34px;height:34px;margin-bottom:18px"/>
+        <h3 style="font-family:'Gilroy',sans-serif;font-weight:700;font-size:19px;margin:0 0 10px">Thermal density</h3>
+        <p style="font-size:14px;line-height:1.55;color:#B4B4B4;margin:0">Managing heat where compute density is highest, through advanced cooling architecture.</p>
+      </div>
+      <div class="gts-fill" style="border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:28px 24px;background:linear-gradient(160deg,rgba(21,11,36,.55),rgba(16,9,22,.3))">
+        <img src="assets/icons/scope.png" alt="" style="width:34px;height:34px;margin-bottom:18px"/>
+        <h3 style="font-family:'Gilroy',sans-serif;font-weight:700;font-size:19px;margin:0 0 10px">Trusted capacity</h3>
+        <p style="font-size:14px;line-height:1.55;color:#B4B4B4;margin:0">Building sovereign capacity outside the incumbent hyperscale footprint.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 PLATFORM — infographic PNG + fiber composition ============ -->
+  <section id="sec-platform" data-screen-label="03 Platform" style="max-width:1200px;margin:0 auto;padding:160px 48px 40px">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:48px" data-reveal>
+      <span style="font-family:'Gilroy',sans-serif;font-weight:800;font-size:15px;background:linear-gradient(90deg,#FF6022,#5614B8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">03</span>
+      <span style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#7C7C7C">Platform</span>
+      <span style="flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(255,255,255,0))"></span>
+    </div>
+    <div data-reveal style="max-width:720px">
+      <h2 style="font-family:'Gilroy','Montserrat',sans-serif;font-weight:700;font-size:48px;line-height:1.07;letter-spacing:-0.025em;margin:0">Four platform areas,<br>one structuring discipline</h2>
+      <p style="font-size:18px;line-height:1.65;color:#B4B4B4;margin:24px 0 0">From technology to investable infrastructure — each area is structured into a commercially defined, partner-ready format rather than left as a concept.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:520px 1fr;gap:56px;align-items:center;margin-top:60px" data-reveal>
+      <div style="display:flex;align-items:center;justify-content:center;min-height:600px" data-reveal>
+        <img src="uploads/Infographics.png" alt="GTS platform layers: AI Data Centers, Sovereign Edge AI, Advanced Compute, Energy-Resilient Architecture" style="width:100%;height:auto;filter:drop-shadow(0 24px 60px rgba(0,0,0,.55))"/>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;gap:18px;align-items:flex-start;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:24px;background:linear-gradient(160deg,rgba(21,11,36,.5),rgba(16,9,22,.28));transition:border-color .25s,background .35s" style-hover="border-color:rgba(255,96,34,.45);background:linear-gradient(120deg,rgba(255,96,34,.16),rgba(86,20,184,.2))">
+          <img src="assets/icons/server.png" alt="" style="width:32px;height:32px;flex:none"/>
+          <div><h3 style="font-family:'Gilroy',sans-serif;font-weight:700;font-size:19px;margin:0 0 7px">Sovereign AI Data Centers</h3><p style="font-size:14px;line-height:1.55;color:#B4B4B4;margin:0">High-density, energy-resilient and secure facilities, structured in selected jurisdictions with phased capacity development.</p></div>
+        </div>
+        <div style="display:flex;gap:18px;align-items:flex-start;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:24px;background:linear-gradient(160deg,rgba(21,11,36,.5),rgba(16,9,22,.28));transition:border-color .25s,background .35s" style-hover="border-color:rgba(255,96,34,.45);background:linear-gradient(120deg,rgba(255,96,34,.16),rgba(86,20,184,.2))">
+          <img src="assets/icons/ground-sattelite.png" alt="" style="width:32px;height:32px;flex:none"/>
+          <div><h3 style="font-family:'Gilroy',sans-serif;font-weight:700;font-size:19px;margin:0 0 7px">Sovereign Edge AI</h3><p style="font-size:14px;line-height:1.55;color:#B4B4B4;margin:0">Modular, self-contained compute for environments where hyperscale cloud is constrained by latency, confidentiality or connectivity.</p></div>
+        </div>
+        <div style="display:flex;gap:18px;align-items:flex-start;border:1px solid rgba(255,96,34,.4);border-radius:14px;padding:24px;background:linear-gradient(120deg,rgba(255,96,34,.1),rgba(86,20,184,.12));box-shadow:0 0 30px rgba(120,40,180,.15);transition:border-color .2s" style-hover="border-color:rgba(255,96,34,.7)">
+          <img src="assets/icons/chip.png" alt="" style="width:32px;height:32px;flex:none"/>
+          <div><h3 style="font-family:'Gilroy',sans-serif;font-weight:700;font-size:19px;margin:0 0 7px">Advanced Compute</h3><p style="font-size:14px;line-height:1.55;color:#cfc7c1;margin:0">Deployment strategies that improve the economics and scalability of AI infrastructure and reduce dependency on constrained GPU supply over time.</p></div>
+        </div>
+        <div style="display:flex;gap:18px;align-items:flex-start;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:24px;background:linear-gradient(160deg,rgba(21,11,36,.5),rgba(16,9,22,.28));transition:border-color .25s,background .35s" style-hover="border-color:rgba(255,96,34,.45);background:linear-gradient(120deg,rgba(255,96,34,.16),rgba(86,20,184,.2))">
+          <img src="assets/icons/bolt.png" alt="" style="width:32px;height:32px;flex:none"/>
+          <div><h3 style="font-family:'Gilroy',sans-serif;font-weight:700;font-size:19px;margin:0 0 7px">Energy-Resilient Architecture</h3><p style="font-size:14px;line-height:1.55;color:#B4B4B4;margin:0">Power, cooling, density, cybersecurity and resilience designed into every project from the first line.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 PORTFOLIO — full-frame image background ============ -->
+  <section id="sec-portfolio" data-screen-label="04 Portfolio" style="position:relative;margin-top:150px;overflow:hidden;border-top:1px solid rgba(255,255,255,.08)">
+    <div style="position:absolute;inset:0;background:url('uploads/Abstract_4.png') center top/cover no-repeat"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,5,9,.96) 0%,rgba(10,5,9,.82) 30%,rgba(10,5,9,.9) 70%,rgba(10,5,9,.98) 100%)"></div>
+    <div style="position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:110px 48px 120px">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:48px" data-reveal>
+        <span style="font-family:'Gilroy',sans-serif;font-weight:800;font-size:15px;background:linear-gradient(90deg,#FF6022,#5614B8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">04</span>
+        <span style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#7C7C7C">Portfolio</span>
+        <span style="flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(255,255,255,0))"></span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:52px" data-reveal>
+        <h2 style="font-family:'Gilroy','Montserrat',sans-serif;font-weight:700;font-size:48px;line-height:1.07;letter-spacing:-0.025em;margin:0">Our portfolio</h2>
+        <p style="font-size:17px;line-height:1.65;color:#B4B4B4;margin:0">A pipeline spanning compute, energy and aerospace. The data-center programme is the anchor; the GPU-alternative, edge-AI and compute platforms are developed by GTS in the United States. Energy and launch tracks are delivered with strategic partners.</p>
+      </div>
+
+      <!-- Anchor project -->
+      <div class="gts-fill" data-reveal style="position:relative;border:1px solid rgba(255,96,34,.35);border-radius:18px;overflow:hidden;background:linear-gradient(120deg,rgba(20,11,32,.85),rgba(12,8,20,.7));backdrop-filter:blur(6px);padding:44px;margin-bottom:20px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
+          <img src="assets/icons/server.png" alt="" style="width:34px;height:34px;flex:none"/>
+          <div style="display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FF6022;border:1px solid rgba(255,96,34,.4);border-radius:100px;padding:6px 13px">Anchor · Developed by GTS · USA</div>
+        </div>
+        <h3 style="font-family:'Gilroy',sans-serif;font-weight:800;font-size:34px;letter-spacing:-0.02em;margin:20px 0 0">GTS AI Datacenter</h3>
+        <p style="font-size:16px;line-height:1.65;color:#cfc7c1;margin:16px 0 0">A hyperscale data-center platform for conventional and AI high-performance workloads, with scalable capacity pathways and energy-resilient, immersion-ready cooling. The first project under structuring sits in the Switzerland–Liechtenstein corridor, supported by an independent pre-feasibility study.</p>
+      </div>
+
+      <div class="gts-stagger" style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px" data-reveal>
+        <div class="gts-fill" style="border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:32px;background:linear-gradient(160deg,rgba(20,11,32,.8),rgba(12,8,20,.6));backdrop-filter:blur(6px)">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start"><img src="assets/icons/chip.png" alt="" style="width:34px;height:34px"/><span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7C7C7C">Developed by GTS · USA</span></div>
+          <h3 style="font-family:'Gilroy',sans-serif;font-weight:700;font-size:22px;margin:20px 0 10px">ASIC AI Compute Platform</h3>
+          <p style="font-size:15px;line-height:1.6;color:#B4B4B4;margin:0">A dual-accelerator ASIC architecture developed as an energy-efficient alternative to GPU-based AI infrastructure, currently at pre-silicon, validation-first stage.</p>
+        </div>
+        <div class="gts-fill" style="border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:32px;background:linear-gradient(160deg,rgba(20,11,32,.8),rgba(12,8,20,.6));backdrop-filter:blur(6px)">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start"><img src="assets/icons/frames.png" alt="" style="width:34px;height:34px"/><span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7C7C7C">Developed by GTS · USA</span></div>
+          <h3 style="font-family:'Gilroy',sans-serif;font-weight:700;font-size:22px;margin:20px 0 10px">AI in a Box</h3>
+          <p style="font-size:15px;line-height:1.6;color:#B4B4B4;margin:0">A self-contained, edge-deployable AI appliance for on-premise, tactical and sovereign workloads where hyperscale cloud is constrained, built on a neurosymbolic AI software stack.</p>
+        </div>
+        <div class="gts-fill" style="border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:32px;background:linear-gradient(160deg,rgba(20,11,32,.8),rgba(12,8,20,.6));backdrop-filter:blur(6px)">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start"><img src="assets/icons/bolt.png" alt="" style="width:34px;height:34px"/><span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7C7C7C">Space Power Industries · GTSi</span></div>
+          <h3 style="font-family:'Gilroy',sans-serif;font-weight:700;font-size:22px;margin:20px 0 10px">SPI 1 GW Mg-H₂ Power Plant</h3>
+          <p style="font-size:15px;line-height:1.6;color:#B4B4B4;margin:0">A magnesium-hydrogen closed-loop architecture for dispatchable, low-carbon baseload power, developed by Space Power Industries. Relevant to GTSi's energy-resilient infrastructure positioning.</p>
+        </div>
+        <div class="gts-fill" style="border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:32px;background:linear-gradient(160deg,rgba(20,11,32,.8),rgba(12,8,20,.6));backdrop-filter:blur(6px)">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start"><img src="assets/icons/settelite.png" alt="" style="width:34px;height:34px"/><span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7C7C7C">Strategic partner</span></div>
+          <h3 style="font-family:'Gilroy',sans-serif;font-weight:700;font-size:22px;margin:20px 0 10px">Orbit Boy</h3>
+          <p style="font-size:15px;line-height:1.6;color:#B4B4B4;margin:0">An on-demand, 24-hour-notice air-launch service for small satellites from European airfields, centred on an Italian aerospace ecosystem. Part of GTSi's strategic partnership network.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 ENGAGE — full-frame image background ============ -->
+  <section id="sec-engage" data-screen-label="05 Engage" style="position:relative;overflow:hidden">
+    <div style="position:absolute;inset:0;background:url('uploads/Abstract_1.jpeg') center 40%/cover no-repeat"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,5,9,.9) 0%,rgba(10,5,9,.7) 40%,rgba(10,5,9,.85) 100%)"></div>
+    <div style="position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:120px 48px 120px">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:48px" data-reveal>
+        <span style="font-family:'Gilroy',sans-serif;font-weight:800;font-size:15px;background:linear-gradient(90deg,#FF6022,#5614B8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">05</span>
+        <span style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#7C7C7C">Engage</span>
+        <span style="flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(255,255,255,0))"></span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:52px" data-reveal>
+        <h2 style="font-family:'Gilroy','Montserrat',sans-serif;font-weight:700;font-size:48px;line-height:1.07;letter-spacing:-0.025em;margin:0">Who we partner with</h2>
+        <p style="font-size:17px;line-height:1.65;color:#B4B4B4;margin:0">GTS International AG engages a small number of partners across four priority tracks. Initial discussions are held under NDA.</p>
+      </div>
+      <div class="gts-stagger" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:72px" data-reveal>
+        <div class="gts-fill" style="border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:28px 24px;background:linear-gradient(160deg,rgba(20,11,32,.7),rgba(12,8,20,.5));backdrop-filter:blur(6px)">
+          <img src="assets/icons/scope.png" alt="" style="width:34px;height:34px;margin-bottom:18px"/>
+          <h3 style="font-family:'Gilroy',sans-serif;font-weight:700;font-size:18px;margin:0 0 10px">Anchor strategic partners</h3>
+          <p style="font-size:14px;line-height:1.55;color:#B4B4B4;margin:0">For the first sovereign AI data-center project in the Switzerland–Liechtenstein corridor, and a second project under structuring in a priority jurisdiction.</p>
+        </div>
+        <div class="gts-fill" style="border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:28px 24px;background:linear-gradient(160deg,rgba(20,11,32,.7),rgba(12,8,20,.5));backdrop-filter:blur(6px)">
+          <img src="assets/icons/bolt.png" alt="" style="width:34px;height:34px;margin-bottom:18px"/>
+          <h3 style="font-family:'Gilroy',sans-serif;font-weight:700;font-size:18px;margin:0 0 10px">Powered-site &amp; energy partners</h3>
+          <p style="font-size:14px;line-height:1.55;color:#B4B4B4;margin:0">Grid-connected capacity in priority jurisdictions, with hyperscale-grade power, cooling and resilience capability.</p>
+        </div>
+        <div class="gts-fill" style="border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:28px 24px;background:linear-gradient(160deg,rgba(20,11,32,.7),rgba(12,8,20,.5));backdrop-filter:blur(6px)">
+          <img src="assets/icons/settings.png" alt="" style="width:34px;height:34px;margin-bottom:18px"/>
+          <h3 style="font-family:'Gilroy',sans-serif;font-weight:700;font-size:18px;margin:0 0 10px">Technology &amp; engineering partners</h3>
+          <p style="font-size:14px;line-height:1.55;color:#B4B4B4;margin:0">Validated high-density compute, advanced cooling, secure communications or energy systems suited to sovereign AI workloads.</p>
+        </div>
+        <div class="gts-fill" style="border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:28px 24px;background:linear-gradient(160deg,rgba(20,11,32,.7),rgba(12,8,20,.5));backdrop-filter:blur(6px)">
+          <img src="assets/icons/ground-sattelite.png" alt="" style="width:34px;height:34px;margin-bottom:18px"/>
+          <h3 style="font-family:'Gilroy',sans-serif;font-weight:700;font-size:18px;margin:0 0 10px">Public-private &amp; jurisdictional partners</h3>
+          <p style="font-size:14px;line-height:1.55;color:#B4B4B4;margin:0">Regulatory, permitting and institutional access across priority corridors in Europe and beyond.</p>
+        </div>
+      </div>
+      <div style="position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:linear-gradient(120deg,rgba(255,96,34,.14),rgba(86,20,184,.16));padding:56px;display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap">
+        <div>
+          <h3 style="font-family:'Gilroy','Montserrat',sans-serif;font-weight:800;font-size:38px;letter-spacing:-0.025em;margin:0;max-width:520px">Request a briefing</h3>
+          <p style="font-size:16px;line-height:1.6;color:#cfc7c1;margin:16px 0 0">Initial discussions held under NDA.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+          <a href="#top" onClick="{{ request }}" style="font-size:15px;font-weight:700;color:#fff;background:linear-gradient(90deg,#FF6022,#5614B8);border-radius:8px;padding:18px 38px;text-decoration:none;box-shadow:0 0 30px rgba(255,96,34,.35);transition:box-shadow .2s,transform .2s;white-space:nowrap" style-hover="box-shadow:0 0 52px rgba(120,40,180,.6);transform:translateY(-2px)">Request a briefing</a>
+          <a href="mailto:office@gts.international" style="font-size:15px;color:#e8e2dc;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:2px" style-hover="color:#fff">office@gts.international</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer style="border-top:1px solid rgba(255,255,255,.1);background:rgba(8,4,10,.7)">
+    <div style="max-width:1200px;margin:0 auto;padding:60px 48px;display:flex;justify-content:space-between;align-items:flex-start;gap:48px;flex-wrap:wrap">
+      <div style="max-width:300px">
+        <img src="assets/gts-wordmark.svg" alt="GTS International" style="height:28px;width:auto;opacity:.9"/>
+        <p style="font-size:14px;line-height:1.6;color:#7C7C7C;margin:18px 0 0">Swiss strategic project development &amp; investment platform for sovereign infrastructure.</p>
+      </div>
+      <div style="display:flex;gap:72px;flex-wrap:wrap">
+        <div>
+          <div style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#7C7C7C;margin-bottom:14px">Address</div>
+          <div style="font-size:15px;color:#e8e2dc;line-height:1.6">Werftestrasse 4,<br>6005 Lucerne, Switzerland</div>
+        </div>
+        <div>
+          <div style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#7C7C7C;margin-bottom:14px">Email</div>
+          <a href="mailto:office@gts.international" style="font-size:15px;color:#e8e2dc;text-decoration:none" style-hover="color:#fff">office@gts.international</a>
+          <div style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#7C7C7C;margin:22px 0 14px">Phone</div>
+          <a href="tel:+41412480820" style="font-size:15px;color:#e8e2dc;text-decoration:none" style-hover="color:#fff">+41 41 248 08 20</a>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.06)">
+      <div style="max-width:1200px;margin:0 auto;padding:22px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <span style="font-size:13px;color:#7C7C7C">© 2026 GTS International AG · CHE-166.208.046</span>
+        <span style="font-size:13px;color:#7C7C7C">Lucerne, Switzerland</span>
+      </div>
+    </div>
+  </footer>
+
+  </div><!-- /content -->
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#FF6022,#5614B8);color:#fff;font-weight:700;font-size:14px;padding:14px 26px;border-radius:8px;box-shadow:0 0 40px rgba(120,40,180,.5);z-index:60;animation:gtsRise .3s ease">Thank you — we'll be in touch under NDA.</div>
+  </sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.state = { toast: false };
+    this.pageRef = React.createRef();
+    this.videoRef = React.createRef();
+  }
+
+  componentDidMount(){
+    const v = this.videoRef.current;
+    if (v){
+      v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.setAttribute('muted', '');
+      const KEY = 'gts_band_video_t';
+      const restore = () => {
+        const s = parseFloat(localStorage.getItem(KEY));
+        if (!isNaN(s) && isFinite(s) && s > 0 && (!v.duration || s < v.duration)) { try { v.currentTime = s; } catch(e){} }
+      };
+      if (v.readyState >= 1) restore(); else v.addEventListener('loadedmetadata', restore, { once:true });
+      v.addEventListener('timeupdate', () => { if (v.currentTime) localStorage.setItem(KEY, String(v.currentTime)); });
+      const tryPlay = () => { try { const p = v.play(); if (p && p.catch) p.catch(()=>{}); } catch(e){} };
+      tryPlay();
+      v.addEventListener('canplay', tryPlay, { once:true });
+      v.addEventListener('loadeddata', tryPlay, { once:true });
+    }
+    // smooth scroll-reveal
+    const root = this.pageRef.current;
+    if (root){
+      const els = root.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window){
+        const io = new IntersectionObserver((ents) => {
+          ents.forEach(en => { if (en.isIntersecting){ en.target.classList.add('gts-in'); io.unobserve(en.target); } });
+        }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+        els.forEach(el => io.observe(el));
+        this._revealFallback = setTimeout(() => els.forEach(el => el.classList.add('gts-in')), 2400);
+      } else { els.forEach(el => el.classList.add('gts-in')); }
+    }
+  }
+
+  _smooth(pts){
+    if (pts.length < 2) return '';
+    let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let i = 0; i < pts.length - 1; i++){
+      const p0 = pts[i-1] || pts[i], p1 = pts[i], p2 = pts[i+1], p3 = pts[i+2] || pts[i+1];
+      const c1x = p1[0] + (p2[0]-p0[0])/6, c1y = p1[1] + (p2[1]-p0[1])/6;
+      const c2x = p2[0] - (p3[0]-p1[0])/6, c2y = p2[1] - (p3[1]-p1[1])/6;
+      d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+    }
+    return d;
+  }
+
+  // A fiber composition. Longer pulses via dasharray '150 470' (period 620, matches @keyframes gtsFlow).
+  _fibers(W, H, N, idn, bright){
+    const cx = W / 2;
+    const rnd = (s) => { const x = Math.sin(s * 127.1 + 311.7 + idn * 41.3) * 43758.5453; return x - Math.floor(x); };
+    const base = [], flow = [];
+    for (let i = 0; i < N; i++){
+      const r1 = rnd(i + 1), r2 = rnd(i + 7.3), r3 = rnd(i + 19.9);
+      const lane = (i / (N - 1) - 0.5);
+      const baseX = cx + lane * (W * 0.66);
+      const amp1 = W * 0.012 + r1 * W * 0.028;
+      const amp2 = 4 + r2 * 8;
+      const f1 = 1 + Math.floor(r1 * 2);
+      const f2 = 2 + Math.floor(r2 * 3);
+      const ph = r3 * Math.PI * 2;
+      const steps = 30;
+      const pts = [];
+      for (let k = 0; k <= steps; k++){
+        const p = k / steps;
+        const y = -70 + p * (H + 140);
+        const env = 0.38 + 0.62 * Math.sin(p * Math.PI);
+        const x = baseX + amp1 * Math.sin(p * Math.PI * f1 + ph) * env + amp2 * Math.sin(p * Math.PI * f2 + ph * 1.7);
+        pts.push([x, y]);
+      }
+      const d = this._smooth(pts);
+      base.push(React.createElement('path', { key:'b'+i, d, fill:'none', stroke:`url(#fg${idn})`, strokeWidth:1, opacity:(bright?0.18:0.13) + r1 * 0.12, vectorEffect:'non-scaling-stroke', strokeLinecap:'round' }));
+      const pulseDur = (2.6 + r2 * 3.2).toFixed(2);
+      const pulseDelay = (-(r1 + r3) * 9).toFixed(2);
+      flow.push(React.createElement('path', { key:'f'+i, d, fill:'none', stroke:`url(#fg${idn})`, strokeWidth:2.2, vectorEffect:'non-scaling-stroke', strokeLinecap:'round', strokeDasharray:'34 4966', style:{ animation:`gtsPulse ${pulseDur}s linear ${pulseDelay}s infinite`, opacity:(bright ? 0.95 : 0.55) } }));
+    }
+    const defs = React.createElement('defs', { key:'defs' },
+      React.createElement('linearGradient', { id:`fg${idn}`, gradientUnits:'userSpaceOnUse', x1:0, y1:0, x2:0, y2:H },
+        React.createElement('stop', { offset:'0%', stopColor:'#FF8A3D' }),
+        React.createElement('stop', { offset:'40%', stopColor:'#FF6022' }),
+        React.createElement('stop', { offset:'72%', stopColor:'#7A2BC8' }),
+        React.createElement('stop', { offset:'100%', stopColor:'#5614B8' })
+      )
+    );
+    return React.createElement('svg', { viewBox:`0 0 ${W} ${H}`, width:'100%', height:'100%', preserveAspectRatio:'none', style:{ display:'block' } }, defs, base, flow);
+  }
+
+  // Two faint strands that travel the whole page, off to the side.
+  _sideStrands(){
+    const W = 100, H = 1000;
+    const rnd = (s) => { const x = Math.sin(s * 91.7 + 13.2) * 43758.5453; return x - Math.floor(x); };
+    const els = [];
+    const lanes = [24, 60];
+    lanes.forEach((lx, i) => {
+      const r1 = rnd(i + 3), r2 = rnd(i + 9);
+      const steps = 44, pts = [];
+      for (let k = 0; k <= steps; k++){
+        const p = k / steps;
+        const y = -40 + p * (H + 80);
+        const x = lx + Math.sin(p * Math.PI * (1 + Math.floor(r1 * 2)) + r2 * 6) * (3 + r1 * 4);
+        pts.push([x, y]);
+      }
+      const d = this._smooth(pts);
+      els.push(React.createElement('path', { key:'sb'+i, d, fill:'none', stroke:'url(#fgSide)', strokeWidth:1, opacity:0.15, vectorEffect:'non-scaling-stroke', strokeLinecap:'round' }));
+      els.push(React.createElement('path', { key:'sf'+i, d, fill:'none', stroke:'url(#fgSide)', strokeWidth:1.5, vectorEffect:'non-scaling-stroke', strokeLinecap:'round', strokeDasharray:'150 470', style:{ animation:`gtsFlow ${11 + i * 4}s linear ${(-i * 2.5).toFixed(1)}s infinite`, opacity:0.85 } }));
+    });
+    const defs = React.createElement('defs', { key:'d' },
+      React.createElement('linearGradient', { id:'fgSide', gradientUnits:'userSpaceOnUse', x1:0, y1:0, x2:0, y2:H },
+        React.createElement('stop', { offset:'0%', stopColor:'#FF8A3D' }),
+        React.createElement('stop', { offset:'45%', stopColor:'#FF6022' }),
+        React.createElement('stop', { offset:'100%', stopColor:'#5614B8' })
+      )
+    );
+    return React.createElement('svg', { viewBox:`0 0 ${W} ${H}`, width:'100%', height:'100%', preserveAspectRatio:'none', style:{ display:'block' } }, defs, els);
+  }
+
+  renderVals(){
+    return {
+      sideStrands: this._sideStrands(),
+      pageRef: this.pageRef,
+      videoRef: this.videoRef,
+      heroFibers: this._fibers(1440, 900, 18, 1, true),
+      aboutFibers: this._fibers(520, 560, 15, 2, false),
+      platformFibers: this._fibers(560, 620, 14, 3, false),
+      toast: this.state.toast,
+      request: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ toast:true }); clearTimeout(this._toastT); this._toastT = setTimeout(() => this.setState({ toast:false }), 2600); },
+    };
+  }
+}
+</script>
+</body>
+</html>
